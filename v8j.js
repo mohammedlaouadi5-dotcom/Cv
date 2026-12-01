@@ -4,8 +4,8 @@ const S=[...document.querySelectorAll('.sc')],N=S.length,yrs=S.map(s=>+s.dataset
 
 // ===== TIMELINE DATES (edit here) =====
 const TECH_START=2024+8/12; // sept. 2024 (LinkedIn). The CV said fév. 2024: change here and in index.html if needed
-const TL=[{t:2014,l:''},{t:2014,l:'2014-2019'},{t:2019+9/12,l:'oct. 2019'},{t:2022+8/12,l:'sept. 2022'},{t:TECH_START,l:'sept. 2024'},{t:2026+11/12,l:''},{t:2026+11/12,l:"aujourd'hui"}];
-const MINOR=[{t:2020+1/12,l:'févr. 2020'},{t:2020+5/12,l:'juin 2020'},{t:2022+5/12,l:'juin 2022'}];
+const TL=[{t:2014,l:''},{t:2014,l:'2014-2019'},{t:2020+1/12,l:'févr. 2020'},{t:2022+8/12,l:'sept. 2022'},{t:TECH_START,l:'sept. 2024'},{t:2026+11/12,l:''},{t:2026+11/12,l:''},{t:2026+11/12,l:"aujourd'hui"}];
+const MINOR=[{t:2020+5/12,l:'juin 2020'}];
 const T0=2014,T1=2026+11/12,GAP=.05;
 const UN=[];{let prev=-1;TL.forEach((d,i)=>{let u=(d.t-T0)/(T1-T0);u=i?Math.max(u,prev+GAP):u;UN.push(u);prev=u});const m=UN[UN.length-1];for(let i=0;i<UN.length;i++)UN[i]/=m}
 const uOf=P=>{P=Math.max(0,Math.min(UN.length-1,P));const i=Math.min(UN.length-2,Math.floor(P));return UN[i]+(UN[i+1]-UN[i])*(P-i)};
